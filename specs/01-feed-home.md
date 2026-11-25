@@ -1,6 +1,6 @@
 # SPEC 01 — Home del feed con el diseño de `feed.dc.html`
 
-> **Status:** Draft
+> **Status:** Implemented
 > **Depends on:** Ninguna
 > **Date:** 2026-11-22
 > **Objective:** Replicar en `/` el feed del mockup `references/pantallas/feed.dc.html` con Tailwind v4, fuentes autocontenidas, datos estáticos y un drawer móvil, sin autenticación ni base de datos.
@@ -58,19 +58,19 @@ type Post = {
 
 ## Acceptance criteria
 
-- [ ] `npm run dev` sirve `/` sin errores en consola ni overlay de Next.js.
-- [ ] En desktop el sidebar mide 248px, es sticky y el contenido tiene `max-width: 760px` con padding `34px 40px 80px`.
-- [ ] Los colores coinciden: fondo `#F6ECDF`, superficie `#FFFDF9`, bordes `#ECE0D0`, degradado `#F4977E → #EE8164` y texto `#3F362E`.
-- [ ] Fredoka se usa en logo, "Buenas, Caro" y nombres; Nunito en el resto, sin peticiones a `fonts.googleapis.com` en runtime.
-- [ ] Aparecen los textos literales: "GUARDERÍA · SALA SOLES", "Buenas, Caro", "12 niños · martes 17 jun" y los 3 posts con contadores 3/1, 5/2 y 8/0.
-- [ ] El composer y las 3 tarjetas mantienen radios de 18px/20px, paddings y sombras del mockup.
-- [ ] El placeholder de foto sigue siendo un recuadro dashed de 200px con "Foto · pintando con témperas".
-- [ ] Todos los enlaces son `href="#"` y no producen 404.
-- [ ] Por debajo de 768px desaparece el sidebar y aparece el header con logo, avatar "C" y hamburger.
-- [ ] El drawer muestra el clon del sidebar; el panel entra deslizándose y el overlay hace fade en 200ms.
-- [ ] Escape, el backdrop y cualquier enlace del drawer lo cierran.
-- [ ] `npx tsc --noEmit` y `npm run build` pasan sin errores.
-- [ ] No se agregaron dependencias npm nuevas.
+- [x] `npm run dev` sirve `/` sin errores en consola ni overlay de Next.js.
+- [x] En desktop el sidebar mide 248px, es sticky y el contenido tiene `max-width: 760px` con padding `34px 40px 80px`.
+- [x] Los colores coinciden: fondo `#F6ECDF`, superficie `#FFFDF9`, bordes `#ECE0D0`, degradado `#F4977E → #EE8164` y texto `#3F362E`.
+- [x] Fredoka se usa en logo, "Buenas, Caro" y nombres; Nunito en el resto, sin peticiones a `fonts.googleapis.com` en runtime.
+- [x] Aparecen los textos literales: "GUARDERÍA · SALA SOLES", "Buenas, Caro", "12 niños · martes 17 jun" y los 3 posts con contadores 3/1, 5/2 y 8/0.
+- [x] El composer y las 3 tarjetas mantienen radios de 18px/20px, paddings y sombras del mockup.
+- [x] El placeholder de foto sigue siendo un recuadro dashed de 200px con "Foto · pintando con témperas".
+- [x] Todos los enlaces son `href="#"` y no producen 404.
+- [x] Por debajo de 768px desaparece el sidebar y aparece el header con logo, avatar "C" y hamburger.
+- [x] El drawer muestra el clon del sidebar; el panel entra deslizándose y el overlay hace fade en 200ms.
+- [x] Escape, el backdrop y cualquier enlace del drawer lo cierran.
+- [x] `npx tsc --noEmit` y `npm run build` pasan sin errores.
+- [x] No se agregaron dependencias npm nuevas.
 
 ## Decisions
 
