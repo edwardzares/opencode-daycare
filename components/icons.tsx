@@ -135,3 +135,41 @@ export const PhotoIcon = ({ className }: IconProps) => (
     <path d="m21 15-3.6-3.6a2 2 0 0 0-2.8 0L6 21" />
   </IconSvg>
 );
+
+export const ChevronLeftIcon = ({ className }: IconProps) => (
+  <IconSvg className={className} width={18} height={18} strokeWidth={2.2}>
+    <path d="m15 18-6-6 6-6" />
+  </IconSvg>
+);
+
+export const ChevronRightIcon = ({ className }: IconProps) => (
+  <IconSvg className={className} width={18} height={18} strokeWidth={2.2}>
+    <path d="m9 18 6-6-6-6" />
+  </IconSvg>
+);
+
+export const SearchIcon = ({ className }: IconProps) => (
+  <IconSvg className={className} width={18} height={18} strokeWidth={2}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m21 21-4.3-4.3" />
+  </IconSvg>
+);
+
+export const AlertTriangleIcon = ({ className }: IconProps) => (
+  <IconSvg
+    className={className}
+    width={22}
+    height={22}
+    stroke="#fff"
+    strokeWidth={2.2}
+  >
+    <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+    <path d="M12 9v4M12 17h.01" />
+  </IconSvg>
+);
+
+export const PlusThinIcon = ({ className }: IconProps) => (
+  <IconSvg className={className} width={18} height={18} strokeWidth={2.2}>
+    <path d="M12 5v14M5 12h14" />
+  </IconSvg>
+);
