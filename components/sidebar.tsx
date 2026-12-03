@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   BellIcon,
@@ -25,21 +26,39 @@ type NavLinkProps = {
   onNavigate?: () => void;
 };
 
-const NavLink = ({ href, label, icon, active = false, onNavigate }: NavLinkProps) => (
-  <a
-    href={href}
-    onClick={onNavigate}
-    aria-current={active ? "page" : undefined}
-    className={`flex items-center gap-3 rounded-xl px-3 py-[11px] text-[14.5px] ${
-      active
-        ? "bg-brand-soft font-extrabold text-brand"
-        : "font-semibold text-nav-text"
-    }`}
-  >
-    {icon}
-    {label}
-  </a>
-);
+const NavLink = ({ href, label, icon, active = false, onNavigate }: NavLinkProps) => {
+  const className = `flex items-center gap-3 rounded-xl px-3 py-[11px] text-[14.5px] ${
+    active
+      ? "bg-brand-soft font-extrabold text-brand"
+      : "font-semibold text-nav-text"
+  }`;
+
+  if (href.startsWith("#") || href === "#") {
+    return (
+      <a
+        href={href}
+        onClick={onNavigate}
+        aria-current={active ? "page" : undefined}
+        className={className}
+      >
+        {icon}
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={className}
+    >
+      {icon}
+      {label}
+    </Link>
+  );
+};
 
 export function Sidebar({
   className = "",
@@ -51,7 +70,7 @@ export function Sidebar({
       className={`sticky top-0 flex h-screen w-[248px] shrink-0 flex-col border-r border-line bg-surface px-4 py-6 ${className}`}
     >
       <a
-        href="/"
+        href="#"
         onClick={onNavigate}
         className="flex items-center gap-[11px] px-2 pt-1 pb-[22px]"
       >
@@ -78,7 +97,7 @@ export function Sidebar({
 
       <nav aria-label="Navegación principal" className="flex flex-1 flex-col gap-1">
         <NavLink
-          href="/"
+          href="/feed"
           label="Feed"
           icon={<HomeIcon />}
           active={active === "feed"}
@@ -120,15 +139,15 @@ export function Sidebar({
               Maestra · Soles
             </span>
           </span>
-          <a
-            href="#"
+          <Link
+            href="/"
             onClick={onNavigate}
             title="Cerrar sesión"
             aria-label="Cerrar sesión"
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-canvas text-muted"
           >
             <LogoutIcon />
-          </a>
+          </Link>
         </div>
       </div>
     </aside>

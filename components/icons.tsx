@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 type IconProps = {
   className?: string;
+  size?: number;
 };
 
 type IconSvgProps = IconProps & {
@@ -39,11 +40,11 @@ const IconSvg = ({
   </svg>
 );
 
-export const SunIcon = ({ className }: IconProps) => (
+export const SunIcon = ({ className, size = 21 }: IconProps) => (
   <IconSvg
     className={className}
-    width={21}
-    height={21}
+    width={size}
+    height={size}
     stroke="#fff"
     strokeWidth={2.2}
   >
