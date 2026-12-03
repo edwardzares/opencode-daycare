@@ -2,15 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { SunIcon } from "@/components/icons";
-import { Sidebar } from "@/components/sidebar";
+import { Sidebar, type SidebarSection } from "@/components/sidebar";
 
 type MobileNavProps = {
   className?: string;
+  active?: SidebarSection;
 };
 
 const DRAWER_ID = "mobile-nav-drawer";
 
-export function MobileNav({ className = "" }: MobileNavProps) {
+export function MobileNav({ className = "", active }: MobileNavProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -86,7 +87,7 @@ export function MobileNav({ className = "" }: MobileNavProps) {
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <Sidebar onNavigate={close} className="shadow-2xl" />
+        <Sidebar onNavigate={close} active={active} className="shadow-2xl" />
       </div>
     </>
   );

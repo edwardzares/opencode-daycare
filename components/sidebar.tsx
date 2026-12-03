@@ -9,9 +9,12 @@ import {
   UserIcon,
 } from "@/components/icons";
 
+export type SidebarSection = "feed" | "kids" | "notices" | "account";
+
 type SidebarProps = {
   className?: string;
   onNavigate?: () => void;
+  active?: SidebarSection;
 };
 
 type NavLinkProps = {
@@ -38,13 +41,17 @@ const NavLink = ({ href, label, icon, active = false, onNavigate }: NavLinkProps
   </a>
 );
 
-export function Sidebar({ className = "", onNavigate }: SidebarProps) {
+export function Sidebar({
+  className = "",
+  onNavigate,
+  active = "feed",
+}: SidebarProps) {
   return (
     <aside
       className={`sticky top-0 flex h-screen w-[248px] shrink-0 flex-col border-r border-line bg-surface px-4 py-6 ${className}`}
     >
       <a
-        href="#"
+        href="/"
         onClick={onNavigate}
         className="flex items-center gap-[11px] px-2 pt-1 pb-[22px]"
       >
@@ -66,34 +73,36 @@ export function Sidebar({ className = "", onNavigate }: SidebarProps) {
         onClick={onNavigate}
         className="mb-[18px] flex w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] p-3 text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,.75)]"
       >
-        <PlusIcon />
-        Nueva publicación
+        <PlusIcon /> Nueva publicación
       </a>
 
       <nav aria-label="Navegación principal" className="flex flex-1 flex-col gap-1">
         <NavLink
-          href="#"
+          href="/"
           label="Feed"
           icon={<HomeIcon />}
-          active
+          active={active === "feed"}
           onNavigate={onNavigate}
         />
         <NavLink
-          href="#"
+          href="/kids"
           label="Niños"
           icon={<ChildrenIcon />}
+          active={active === "kids"}
           onNavigate={onNavigate}
         />
         <NavLink
           href="#"
           label="Avisos"
           icon={<BellIcon />}
+          active={active === "notices"}
           onNavigate={onNavigate}
         />
         <NavLink
           href="#"
           label="Mi cuenta"
           icon={<UserIcon />}
+          active={active === "account"}
           onNavigate={onNavigate}
         />
       </nav>
