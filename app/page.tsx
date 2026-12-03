@@ -1,99 +1,54 @@
-import { CameraIcon } from "@/components/icons";
-import { MobileNav } from "@/components/mobile-nav";
-import { PostCard, type Post } from "@/components/post-card";
-import { Sidebar } from "@/components/sidebar";
+import type { Metadata } from "next";
+import { SunIcon } from "@/components/icons";
+import { LoginForm } from "@/components/login-form";
 
-const posts: Post[] = [
-  {
-    author: "Mateo",
-    initial: "M",
-    avatarBg: "#A9D9E8",
-    avatarColor: "#1F7A93",
-    time: "14:20",
-    kind: "LOGRO",
-    audience: "familia de Mateo",
-    body: "¡Usó el orinal solito por primera vez! Estaba feliz de contárselo a todos. Un gran paso.",
-    likes: 3,
-    comments: 1,
-  },
-  {
-    author: "Mateo",
-    initial: "M",
-    avatarBg: "#A9D9E8",
-    avatarColor: "#1F7A93",
-    time: "09:40",
-    kind: "ACTIVIDAD",
-    audience: "familia de Mateo",
-    body: "Pintamos con témperas esta mañana. Mateo eligió el azul para todo y se concentró un montón mezclando colores.",
-    photoLabel: "Foto · pintando con témperas",
-    likes: 5,
-    comments: 2,
-  },
-  {
-    author: "Anuncio general",
-    initial: "",
-    avatarBg: "#CCD8F4",
-    avatarColor: "#4E72C8",
-    time: "07:50",
-    kind: "ANUNCIO",
-    audience: "toda la sala",
-    body: "El viernes salimos al parque por la mañana. Recuerden mandar gorra y una botellita de agua.",
-    likes: 8,
-    comments: 0,
-  },
-];
+export const metadata: Metadata = {
+  title: "Iniciar sesión · OpenDayCare",
+};
 
-export default function Home() {
+export default function LoginPage() {
   return (
-    <div className="flex h-screen bg-canvas text-ink">
-      <Sidebar className="hidden md:flex" />
+    <div className="flex min-h-screen flex-col bg-[#FBF4EC] md:grid md:grid-cols-[1.05fr_1fr]">
+      <div className="relative flex flex-col justify-between gap-8 overflow-hidden bg-[linear-gradient(155deg,#F6A98E_0%,#F2937A_45%,#EC7E62_100%)] px-6 py-10 text-white md:gap-0 md:px-[60px] md:py-[56px]">
+        <div className="absolute -top-[140px] -right-[120px] h-[420px] w-[420px] rounded-full bg-white/12" />
+        <div className="absolute -bottom-[110px] -left-[80px] h-[300px] w-[300px] rounded-full bg-white/10" />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <MobileNav className="md:hidden" />
-
-        <main className="min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-[760px] px-5 pt-[34px] pb-20 md:px-10">
-            <div className="mb-6">
-              <div className="mb-1 text-[12.5px] font-extrabold tracking-[0.8px] text-brand">
-                GUARDERÍA · SALA SOLES
-              </div>
-              <h1 className="font-display text-[30px] font-semibold text-ink">
-                Buenas, Caro
-              </h1>
-              <p className="mt-[5px] text-[14.5px] text-muted">
-                12 niños · martes 17 jun
-              </p>
-            </div>
-
-            <a
-              href="#"
-              className="mb-6 flex items-center gap-[14px] rounded-[18px] border border-line bg-surface px-[18px] py-[14px] shadow-[0_4px_14px_-10px_rgba(120,90,60,.4)]"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F2937A] font-display text-[16px] font-semibold text-white">
-                C
-              </span>
-              <span className="flex-1 text-[15px] text-muted-soft">
-                Compartí un momento…
-              </span>
-              <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[12px] bg-brand-soft text-[#E0654A]">
-                <CameraIcon />
-              </span>
-            </a>
-
-            <div className="mb-[14px] flex items-center gap-[14px]">
-              <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-label">
-                PUBLICADO HOY
-              </span>
-              <span className="h-px flex-1 bg-divider" />
-            </div>
-
-            <div className="flex flex-col gap-4">
-              {posts.map((post) => (
-                <PostCard key={`${post.author}-${post.time}`} post={post} />
-              ))}
-            </div>
+        <div className="relative flex items-center gap-[13px]">
+          <div className="flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-white/22">
+            <SunIcon size={26} />
           </div>
-        </main>
+          <span className="font-display text-[21px] font-semibold tracking-[0.5px]">
+            OpenDayCare
+          </span>
+        </div>
+
+        <div className="relative">
+          <h1 className="mb-[18px] font-display text-[30px] font-semibold leading-[1.12] md:text-[42px]">
+            El día de cada niño,
+            <br />
+            compartido con su familia.
+          </h1>
+          <p className="m-0 max-w-[430px] text-[17px] leading-[1.6] text-white/92">
+            Publicá momentos, gestioná las salas y mantené a las familias cerca,
+            desde un solo lugar.
+          </p>
+        </div>
+
+        <div className="relative text-[14px] text-white/90">
+          🌿 Guardería Sala Soles
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center px-5 py-10 md:p-10">
+        <div className="w-full max-w-[392px]">
+          <h2 className="m-0 mb-[6px] font-display text-[30px] font-semibold text-[#3F362E]">
+            Iniciar sesión
+          </h2>
+          <p className="m-0 mb-7 text-[15px] text-[#94887B]">
+            Ingresá para ver el día de hoy.
+          </p>
+          <LoginForm />
+        </div>
       </div>
     </div>
   );
